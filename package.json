@@ -41,7 +41,7 @@
     "@angular/compiler-cli": "22.3.0",
     "@angular/language-service": "22.3.0",
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "22.8.0",
     "eslint": "^10.17.0",
