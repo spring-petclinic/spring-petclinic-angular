@@ -14,8 +14,9 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "target": "ES2022",
-    "typeRoots": [
-      "node_modules/@types"
+    "types": [
+      "vitest/globals",
+      "node"
     ],
     "lib": [
       "es2017",
