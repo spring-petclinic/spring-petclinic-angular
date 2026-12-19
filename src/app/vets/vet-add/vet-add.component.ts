@@ -23,7 +23,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import {Specialty} from '../../specialties/specialty';
-import {SpecialtyService} from 'app/specialties/specialty.service';
+import {SpecialtyService} from '../../specialties/specialty.service';
 import {Vet} from '../vet';
 import {Router} from '@angular/router';
 import { form, FormRoot, FormField } from '@angular/forms/signals';
