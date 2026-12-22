@@ -28,15 +28,8 @@
         <div class="col-sm-8">
           <input id="name" class="form-control" type="text" [formField]="pettypeForm.name" [class.is-valid]="pettypeForm.name().dirty() && pettypeForm.name().valid()" [class.is-invalid]="pettypeForm.name().dirty() && pettypeForm.name().invalid()" />
           @if (pettypeForm.name().dirty()) {
-            @for (error of pettypeForm.name().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('maxLength') { Name may be only 80 characters long }
-                  @case ('minLength') { Name must be at least 1 character long }
-                  @case ('pattern') { Name must begin with a letter and may only contain letters, spaces, hyphens and apostrophes }
-                  @case ('required') { Name is required }
-                }
-              </div>
+            @for (error of pettypeForm.name().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>

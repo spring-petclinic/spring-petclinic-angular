@@ -5,6 +5,7 @@ import { PettypeEditComponent } from './pettype-edit.component';
 import { PetTypeService } from '../pettype.service';
 import { PetType } from '../pettype';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { RouterStub } from '../../testing/router-stubs';
 import { FormField, FormRoot } from '@angular/forms/signals';
@@ -76,9 +77,16 @@ describe('PettypeEditComponent', () => {
         expect(fixture.nativeElement.textContent).toContain('Name must begin with a letter and may only contain letters');
     });
 
-    it('should reject a name longer than 80 characters', async () => {
+    it('should show the schema feedback for a name longer than 80 characters', async () => {
+        const name = fixture.debugElement.query(By.css('#name')).injector.get(FormField).state;
+        const message = 'Name may be only 80 characters long';
         await typeName('a'.repeat(81));
-        expect(fixture.nativeElement.textContent).toContain('Name may be only 80 characters long');
+        expect(name().errors()).toContainEqual(expect.objectContaining({message}));
+        expect(fixture.nativeElement.textContent).toContain(message);
+
+        await typeName('a'.repeat(80));
+        expect(name().valid()).toBe(true);
+        expect(fixture.nativeElement.textContent).not.toContain(message);
     });
 
     it('should update the pet type and go back on submit', async () => {
