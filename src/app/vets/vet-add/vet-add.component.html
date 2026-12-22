@@ -28,15 +28,8 @@
         <div class="col-sm-10">
           <input type="text" class="form-control" id="firstName" [formField]="vetForm.firstName" [class.is-valid]="vetForm.firstName().dirty() && vetForm.firstName().valid()" [class.is-invalid]="vetForm.firstName().dirty() && vetForm.firstName().invalid()" />
           @if (vetForm.firstName().dirty()) {
-            @for (error of vetForm.firstName().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('maxLength') { First name may be only 30 characters long }
-                  @case ('minLength') { First name must be at least 1 character long }
-                  @case ('pattern') { First name may only contain letters, optionally separated by spaces, hyphens or apostrophes }
-                  @case ('required') { First name is required }
-                }
-              </div>
+            @for (error of vetForm.firstName().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>
@@ -47,15 +40,8 @@
         <div class="col-sm-10">
           <input type="text" class="form-control" id="lastName" [formField]="vetForm.lastName" [class.is-valid]="vetForm.lastName().dirty() && vetForm.lastName().valid()" [class.is-invalid]="vetForm.lastName().dirty() && vetForm.lastName().invalid()" />
           @if (vetForm.lastName().dirty()) {
-            @for (error of vetForm.lastName().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('maxLength') { Last name may be only 30 characters long }
-                  @case ('minLength') { Last name must be at least 1 character long }
-                  @case ('pattern') { Last name may only contain letters, optionally separated by spaces, hyphens or apostrophes }
-                  @case ('required') { Last name is required }
-                }
-              </div>
+            @for (error of vetForm.lastName().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>
