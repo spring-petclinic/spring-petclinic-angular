@@ -15,9 +15,6 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "src/tsconfig.app.json",
-            "polyfills": [
-              "src/polyfills.ts"
-            ],
             "assets": [
               "src/assets",
               "src/favicon.ico"
@@ -41,9 +38,6 @@
             "testing": {
               "aot": false,
               "optimization": false,
-              "polyfills": [
-                "src/polyfills.ts"
-              ],
               "sourceMap": true
             },
             "production": {
