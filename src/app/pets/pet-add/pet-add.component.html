@@ -35,14 +35,8 @@
         <div class="col-sm-10">
           <input type="text" class="form-control" id="name" [formField]="petForm.name" [class.is-valid]="petForm.name().dirty() && petForm.name().valid()" [class.is-invalid]="petForm.name().dirty() && petForm.name().invalid()" />
           @if (petForm.name().dirty()) {
-            @for (error of petForm.name().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('required') { Name is required }
-                  @case ('minLength') { Name must be at least 1 character long }
-                  @case ('maxLength') { Name may be at most 30 characters long }
-                }
-              </div>
+            @for (error of petForm.name().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>
@@ -55,11 +49,11 @@
           <mat-datepicker-toggle matSuffix [for]="birthDateDatepicker" />
           <mat-datepicker #birthDateDatepicker />
           @if (petForm.birthDate().dirty()) {
-            @for (error of petForm.birthDate().errors(); track error.kind) {
-              @switch (error.kind) {
-                @case ('required') { <div class="invalid-feedback">Birth date is required</div> }
-                @case ('futureBirthDate') { <div class="invalid-feedback">Birth date cannot be in the future</div> }
-                @case ('tooOldBirthDate') { <div class="invalid-feedback">Birth date cannot be older than 50 years</div> }
+            @for (error of petForm.birthDate().errors().filter(error => error.message); track $index) {
+              <div class="invalid-feedback">{{ error.message }}</div>
+            } @empty {
+              @if (petForm.birthDate().invalid()) {
+                <div class="invalid-feedback">Invalid birth date</div>
               }
             }
           }
@@ -75,12 +69,8 @@
             }
           </select>
           @if (petForm.typeId().dirty()) {
-            @for (error of petForm.typeId().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('required') { Pet type is required }
-                }
-              </div>
+            @for (error of petForm.typeId().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>

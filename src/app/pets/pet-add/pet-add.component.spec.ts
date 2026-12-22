@@ -3,6 +3,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormField, FormRoot } from '@angular/forms/signals';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import moment from 'moment';
@@ -99,7 +100,12 @@ describe('PetAddComponent', () => {
         await setValue(fixture, '#name', 'Leo');
         await setValue(fixture, '#typeId', '2');
         await setValue(fixture, '#birthDate', moment().subtract(50, 'years').subtract(1, 'day').format('M/D/YYYY'));
-        expect(fixture.nativeElement.textContent).toContain('Birth date cannot be older than 50 years');
+
+        const message = 'Birth date cannot be older than 50 years';
+        const birthDate = fixture.debugElement.query(By.css('#birthDate')).injector.get(FormField).state;
+        const feedback = fixture.debugElement.queryAll(By.css('#birthDate ~ .invalid-feedback'));
+        expect(birthDate().errors()).toContainEqual(expect.objectContaining({message}));
+        expect(feedback.map(element => element.nativeElement.textContent)).toEqual([message]);
         expect(submitButton(fixture).disabled).toBe(true);
     });
 
