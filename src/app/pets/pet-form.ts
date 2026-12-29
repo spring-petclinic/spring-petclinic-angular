@@ -31,8 +31,10 @@ export interface PetFormModel {
 export const petSchema = schema<PetFormModel>(path => {
   const minNameLength = 1;
   const maxNameLength = 30;
+  const nameRequired = 'Name is required';
 
-  required(path.name, {message: 'Name is required'});
+  required(path.name, {message: nameRequired});
+  notBlank(path.name, nameRequired);
   minLength(path.name, minNameLength, {message: `Name must be at least ${minNameLength} character long`});
   maxLength(path.name, maxNameLength, {message: `Name may be at most ${maxNameLength} characters long`});
   required(path.birthDate, {message: 'Birth date is required'});
