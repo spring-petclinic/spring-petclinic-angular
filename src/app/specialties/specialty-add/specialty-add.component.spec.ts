@@ -62,6 +62,17 @@ describe('SpecialtyAddComponent', () => {
         expect(submitButton(fixture).disabled).toBe(false);
     });
 
+    it('should show the schema feedback for a name longer than 80 characters', async () => {
+        const message = 'Name may be only 80 characters long';
+        await setValue(fixture, '#name', 'a'.repeat(81));
+        expect(fixture.nativeElement.textContent).toContain(message);
+        expect(submitButton(fixture).disabled).toBe(true);
+
+        await setValue(fixture, '#name', 'a'.repeat(80));
+        expect(fixture.nativeElement.textContent).not.toContain(message);
+        expect(submitButton(fixture).disabled).toBe(false);
+    });
+
     it('should add the specialty and emit it', async () => {
         const added = vi.fn();
         component.newSpeciality.subscribe(added);
