@@ -39,12 +39,12 @@
           <mat-datepicker-toggle matSuffix [for]="visitDateDatepicker" />
           <mat-datepicker #visitDateDatepicker />
           @if (visitForm.date().dirty()) {
-            @for (error of visitForm.date().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('required') { Date is required }
-                }
-              </div>
+            @for (error of visitForm.date().errors().filter(error => error.message); track $index) {
+              <div class="invalid-feedback">{{ error.message }}</div>
+            } @empty {
+              @if (visitForm.date().invalid()) {
+                <div class="invalid-feedback">Invalid date</div>
+              }
             }
           }
         </div>
@@ -55,14 +55,8 @@
         <div class="col-sm-10">
           <input type="text" class="form-control" id="description" [formField]="visitForm.description" [class.is-valid]="visitForm.description().dirty() && visitForm.description().valid()" [class.is-invalid]="visitForm.description().dirty() && visitForm.description().invalid()" />
           @if (visitForm.description().dirty()) {
-            @for (error of visitForm.description().errors(); track error.kind) {
-              <div class="invalid-feedback">
-                @switch (error.kind) {
-                  @case ('required') { Description is required }
-                  @case ('minLength') { Description must be at least 1 character long }
-                  @case ('maxLength') { Description may be at most 255 characters long }
-                }
-              </div>
+            @for (error of visitForm.description().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message || 'Invalid value' }}</div>
             }
           }
         </div>

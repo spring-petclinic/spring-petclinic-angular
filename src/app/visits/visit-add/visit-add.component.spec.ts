@@ -61,6 +61,18 @@ describe('VisitAddComponent', () => {
         expect(submitButton(fixture).disabled).toBe(true);
     });
 
+    it('should show the schema feedback for a description longer than 255 characters', async () => {
+        const message = 'Description may be at most 255 characters long';
+        await setValue(fixture, '#date', '3/4/2024');
+        await setValue(fixture, '#description', 'a'.repeat(256));
+        expect(fixture.nativeElement.textContent).toContain(message);
+        expect(submitButton(fixture).disabled).toBe(true);
+
+        await setValue(fixture, '#description', 'a'.repeat(255));
+        expect(fixture.nativeElement.textContent).not.toContain(message);
+        expect(submitButton(fixture).disabled).toBe(false);
+    });
+
     it('should add the visit and go back to the owner', async () => {
         await setValue(fixture, '#date', '3/4/2024');
         await setValue(fixture, '#description', 'rabies shot');
