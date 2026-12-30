@@ -27,13 +27,17 @@ export interface PetFormModel {
   typeId: string;
 }
 
-/** Validation rules shared by the pet add and edit forms. */
+/** Validation rules and feedback shared by the pet add and edit forms. */
 export const petSchema = schema<PetFormModel>(path => {
-  required(path.name);
-  notBlank(path.name);
-  minLength(path.name, 1);
-  maxLength(path.name, 30);
-  required(path.birthDate);
+  const minNameLength = 1;
+  const maxNameLength = 30;
+  const nameRequired = 'Name is required';
+
+  required(path.name, {message: nameRequired});
+  notBlank(path.name, nameRequired);
+  minLength(path.name, minNameLength, {message: `Name must be at least ${minNameLength} character long`});
+  maxLength(path.name, maxNameLength, {message: `Name may be at most ${maxNameLength} characters long`});
+  required(path.birthDate, {message: 'Birth date is required'});
   validate(path.birthDate, ({value}) => {
     const birthDate = value();
     if (!birthDate) {
@@ -44,12 +48,12 @@ export const petSchema = schema<PetFormModel>(path => {
       return undefined;
     }
     if (date.isAfter(maxBirthDate(), 'day')) {
-      return {kind: 'futureBirthDate'};
+      return {kind: 'futureBirthDate', message: 'Birth date cannot be in the future'};
     }
     if (date.isBefore(minBirthDate(), 'day')) {
-      return {kind: 'tooOldBirthDate'};
+      return {kind: 'tooOldBirthDate', message: `Birth date cannot be older than ${MAX_PET_AGE_YEARS} years`};
     }
     return undefined;
   });
-  required(path.typeId);
+  required(path.typeId, {message: 'Pet type is required'});
 });

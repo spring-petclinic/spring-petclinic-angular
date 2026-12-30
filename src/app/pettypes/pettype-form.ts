@@ -1,9 +1,15 @@
 import {maxLength, minLength, pattern, required, schema} from '@angular/forms/signals';
 
-/** Validation rules shared by the pet type add and edit forms. */
+/** Validation rules and feedback shared by the pet type add and edit forms. */
 export const pettypeSchema = schema<{ name: string }>(path => {
-  required(path.name);
-  minLength(path.name, 1);
-  maxLength(path.name, 80);
-  pattern(path.name, /^[\p{L}][\p{L}\s\-']{0,79}$/u);
+  const minNameLength = 1;
+  const maxNameLength = 80;
+  const namePattern = new RegExp(String.raw`^[\p{L}][\p{L}\s\-']{0,${maxNameLength - 1}}$`, 'u');
+
+  required(path.name, {message: 'Name is required'});
+  minLength(path.name, minNameLength, {message: `Name must be at least ${minNameLength} character long`});
+  maxLength(path.name, maxNameLength, {message: `Name may be only ${maxNameLength} characters long`});
+  pattern(path.name, namePattern, {
+    message: 'Name must begin with a letter and may only contain letters, spaces, hyphens and apostrophes'
+  });
 });

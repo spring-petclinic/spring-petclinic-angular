@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormField, FormRoot } from '@angular/forms/signals';
+import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 
@@ -49,6 +50,22 @@ describe('VetAddComponent', () => {
     await setValue(fixture, '#lastName', 'Leary1');
     expect(fixture.nativeElement.textContent).toContain('Last name may only contain letters');
     expect(submitButton(fixture).disabled).toBe(true);
+  });
+
+  it('should show the schema feedback when a name exceeds the length limit', async () => {
+    const firstName = fixture.debugElement.query(By.css('#firstName')).injector.get(FormField).state;
+    const feedback = () => fixture.nativeElement.querySelector('#firstName + .invalid-feedback')?.textContent;
+    await setValue(fixture, '#lastName', 'L');
+    await setValue(fixture, '#firstName', 'A'.repeat(31));
+
+    const message = 'First name may be only 30 characters long';
+    expect(firstName().errors().map(error => error.message)).toEqual([message]);
+    expect(feedback()).toBe(message);
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    await setValue(fixture, '#firstName', 'A'.repeat(30));
+    expect(feedback()).toBeUndefined();
+    expect(submitButton(fixture).disabled).toBe(false);
   });
 
   it('should add the vet with the selected specialty and go back to the list', async () => {

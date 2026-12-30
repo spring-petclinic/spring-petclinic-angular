@@ -1,12 +1,19 @@
 import {maxLength, minLength, pattern, required, schema} from '@angular/forms/signals';
 
-/** Validation rules shared by the vet add and edit forms. */
+/** Validation rules and feedback shared by the vet add and edit forms. */
 export const vetNamesSchema = schema<{ firstName: string; lastName: string }>(path => {
-  for (const name of [path.firstName, path.lastName]) {
-    required(name);
-    minLength(name, 1);
-    maxLength(name, 30);
+  const minNameLength = 1;
+  const maxNameLength = 30;
+
+  for (const {field, label, namePattern} of [
+    {field: path.firstName, label: 'First name', namePattern: /^[\p{L}]+([ '-][\p{L}]+){0,2}$/u},
+    {field: path.lastName, label: 'Last name', namePattern: /^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$/u}
+  ]) {
+    required(field, {message: `${label} is required`});
+    minLength(field, minNameLength, {message: `${label} must be at least ${minNameLength} character long`});
+    maxLength(field, maxNameLength, {message: `${label} may be only ${maxNameLength} characters long`});
+    pattern(field, namePattern, {
+      message: `${label} may only contain letters, optionally separated by spaces, hyphens or apostrophes`
+    });
   }
-  pattern(path.firstName, /^[\p{L}]+([ '-][\p{L}]+){0,2}$/u);
-  pattern(path.lastName, /^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$/u);
 });

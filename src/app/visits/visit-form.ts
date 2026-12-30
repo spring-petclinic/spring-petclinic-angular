@@ -11,11 +11,19 @@ export interface VisitFormModel {
   description: string;
 }
 
-/** Validation rules shared by the visit add and edit forms. */
+/** Validation rules and feedback shared by the visit add and edit forms. */
 export const visitSchema = schema<VisitFormModel>(path => {
-  required(path.date);
-  required(path.description);
-  notBlank(path.description);
-  minLength(path.description, 1);
-  maxLength(path.description, 255);
+  const descriptionRequired = 'Description is required';
+  const minDescriptionLength = 1;
+  const maxDescriptionLength = 255;
+
+  required(path.date, {message: 'Date is required'});
+  required(path.description, {message: descriptionRequired});
+  notBlank(path.description, descriptionRequired);
+  minLength(path.description, minDescriptionLength, {
+    message: `Description must be at least ${minDescriptionLength} character long`
+  });
+  maxLength(path.description, maxDescriptionLength, {
+    message: `Description may be at most ${maxDescriptionLength} characters long`
+  });
 });
