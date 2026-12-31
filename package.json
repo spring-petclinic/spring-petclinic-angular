@@ -43,7 +43,7 @@
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "angular-eslint": "22.8.0",
+    "angular-eslint": "22.9.0",
     "eslint": "^10.17.0",
     "jsdom": "^31.3.0",
     "typescript": "6.0.3",
